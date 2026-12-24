@@ -45,3 +45,18 @@ function activate(T){
  m.material.opacity=Math.sin(Math.PI*u)*.75})
  stars.rotation.z=.04*t;stars.position.y=.42*Math.sin(.3*t);hero.style.setProperty('--beat',pulse);rim.intensity=4+pulse; r.render(scene,camera)}
 }
+
+const sections=document.querySelector('.aside')
+if(sections){
+ const jump=document.createElement('details')
+ jump.className='jump-list'
+ const summary=document.createElement('summary')
+ summary.textContent='In this article'
+ jump.appendChild(summary)
+ for(const link of sections.querySelectorAll('a')){
+   const a=link.cloneNode(true)
+   a.addEventListener('click',()=>{jump.open=false})
+   jump.appendChild(a)
+ }
+ document.querySelector('.intro>div').appendChild(jump)
+}
